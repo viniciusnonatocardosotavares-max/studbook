@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studbook — Estudo com método</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">▣</div>
+        <div>
+          <strong>studbook</strong>
+          <span>Estudo com método.</span>
+        </div>
+      </div>
+      <nav>
+        <button class="nav-item active" data-page="subjects">▣ <span>Matérias</span></button>
+        <button class="nav-item" data-page="questions">? <span>Questões</span></button>
+        <button class="nav-item" data-page="schedule">□ <span>Cronograma</span></button>
+        <button class="nav-item" data-page="performance">◔ <span>Desempenho</span></button>
+        <button class="nav-item" data-page="essays">✎ <span>Redação</span></button>
+        <button class="nav-item" data-page="exams">☑ <span>Provas</span></button>
+        <button class="nav-item" data-page="tasks">✓ <span>Tarefas</span></button>
+        <button class="nav-item" data-page="ai">✦ <span>IA Studbook</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="progress-label"><span>Aproveitamento</span><strong id="sideProgress">0%</strong></div>
+        <div class="progress"><span id="sideProgressBar"></span></div>
+        <p>Responda questões para acompanhar.</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand">studbook</div>
+        <div class="top-actions">
+          <button class="drive-status" id="driveButton">Google Drive</button>
+          <div class="account">
+            <button class="account-button" id="accountButton">Entrar</button>
+            <div class="account-menu hidden" id="accountMenu">
+              <div id="accountInfo">Não conectado</div>
+              <button id="loginAction">Entrar</button>
+              <button id="logoutAction" class="hidden">Sair</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section id="page" class="page"></section>
+    </main>
+  </div>
+
+  <div class="modal hidden" id="authModal">
+    <div class="modal-card">
+      <button class="modal-close" id="closeAuth">×</button>
+      <div class="auth-logo">▣</div>
+      <h2 id="authTitle">Entrar no Studbook</h2>
+      <p id="authSubtitle">Acesse seus estudos em qualquer dispositivo.</p>
+      <form id="authForm">
+        <div id="nameField" class="field hidden">
+          <label>Nome</label>
+          <input id="authName" type="text" autocomplete="name">
+        </div>
+        <div class="field">
+          <label>E-mail</label>
+          <input id="authEmail" type="email" required autocomplete="email">
+        </div>
+        <div class="field">
+          <label>Senha</label>
+          <input id="authPassword" type="password" required minlength="6" autocomplete="current-password">
+        </div>
+        <button class="primary full" type="submit" id="authSubmit">Entrar</button>
+      </form>
+      <button class="text-button" id="toggleAuth">Criar uma conta</button>
+      <div class="auth-message" id="authMessage"></div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
